@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f4ef">
+<title>Диана & Данияр — Үлпөт тою</title>
+
+<style>
+:root {
+  --bg: #f7f4ef;
+  --cream: #eee8df;
+  --text: #292a25;
+  --muted: #77766e;
+  --green: #52634f;
+  --line: #ded8ce;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button, input, select { font: inherit; }
+
+.wrap {
+  width: min(100% - 36px, 980px);
+  margin: auto;
+}
+
+.eyebrow {
+  font: 11px Arial, sans-serif;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #e9e3d9;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  transition: opacity .9s, visibility .9s;
+}
+
+#cover.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-wrap {
+  text-align: center;
+  width: min(100%, 430px);
+}
+
+.seal {
+  width: 64px;
+  height: 64px;
+  border: 1px solid #a99d8a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 26px;
+  color: #756b5d;
+  font-size: 25px;
+}
+
+.envelope {
+  position: relative;
+  width: min(100%, 340px);
+  height: 218px;
+  margin: 30px auto;
+  background: #d9d0c3;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 18px 40px #51473820;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e7dfd3;
+  clip-path: polygon(0 0, 50% 58%, 100% 0);
+  z-index: 2;
+  transition: transform .8s;
+  transform-origin: top;
+}
+
+.envelope:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c9beaf;
+  clip-path: polygon(0 100%, 0 0, 50% 57%, 100% 0, 100% 100%);
+}
+
+.letter {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 12%;
+  height: 78%;
+  background: #fffdf8;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  transition: transform .8s;
+}
+
+.letter span {
+  font-size: 34px;
+  color: #59634f;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+  transform: translateY(-48px);
+}
+
+.open-btn {
+  border: 1px solid #8d877b;
+  background: transparent;
+  padding: 14px 26px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  font: 11px Arial, sans-serif;
+  cursor: pointer;
+}
+
+header {
+  min-height: 94vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 60px 0 70px;
+}
+
+.hero-photo {
+  width: min(100%, 670px);
+  height: min(72vh, 680px);
+  min-height: 430px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 34px;
+}
+
+.names {
+  font-size: clamp(44px, 9vw, 88px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  margin: 12px 0;
+}
+
+.amp {
+  color: #87907d;
+  font-style: italic;
+}
+
+.date-line {
+  font: 12px Arial, sans-serif;
+  letter-spacing: .25em;
+  color: var(--muted);
+  margin-top: 22px;
+}
+
+.intro {
+  max-width: 590px;
+  margin: 25px auto 0;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #5f6058;
+}
+
+section {
+  padding: 90px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-head h2 {
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.section-head p {
+  font: 14px/1.8 Arial, sans-serif;
+  color: var(--muted);
+  max-width: 540px;
+  margin: auto;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 5vw, 48px);
+  margin-top: 34px;
+}
+
+.time {
+  min-width: 62px;
+  text-align: center;
+}
+
+.time strong {
+  display: block;
+  font-size: clamp(34px, 7vw, 54px);
+  font-weight: 400;
+}
+
+.time span {
+  font: 10px Arial, sans-serif;
+  letter-spacing: .16em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.story-grid img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+}
+
+.story-note { padding: 20px 5vw; }
+
+.story-note h3 {
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.story-note p {
+  font: 15px/1.9 Arial, sans-serif;
+  color: var(--muted);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.gallery button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+  grid-column: span 2;
+  overflow: hidden;
+}
+
+.gallery button:first-child,
+.gallery button:nth-child(4) {
+  grid-column: span 3;
+}
+
+.gallery img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.gallery button:hover img {
+  transform: scale(1.04);
+}
+
+.event-card {
+  max-width: 620px;
+  margin: auto;
+  border: 1px solid var(--line);
+  padding: 38px 24px;
+  text-align: center;
+  background: #fbf9f5;
+}
+
+.event-card .big-time {
+  font-size: 58px;
+  margin: 10px 0;
+}
+
+.event-card p {
+  font: 14px/1.8 Arial, sans-serif;
+  color: var(--muted);
+}
+
+.event-card h3 {
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 22px;
+  border: 1px solid var(--green);
+  color: var(--green);
+  text-decoration: none;
+  font: 11px Arial, sans-serif;
+  letter-spacing: .12em;
+}
+
+.rsvp { background: #eee9e0; }
+
+.rsvp-inner {
+  max-width: 610px;
+  margin: auto;
+}
+
+.choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.choice {
+  padding: 16px;
+  border: 1px solid #bdb6aa;
+  background: transparent;
+  cursor: pointer;
+}
+
+.choice.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.field { margin: 14px 0; }
+
+.field label {
+  display: block;
+  font: 11px Arial, sans-serif;
+  letter-spacing: .1em;
+  color: #66665e;
+  margin-bottom: 8px;
+}
+
+.field input, .field select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbc4b9;
+  background: #fffdf9;
+}
+
+.submit {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  background: var(--green);
+  color: white;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font: 11px Arial, sans-serif;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.notice {
+  font: 13px/1.7 Arial, sans-serif;
+  color: #59634f;
+  margin-top: 14px;
+  min-height: 20px;
+}
+
+.smallprint {
+  font: 11px/1.7 Arial, sans-serif;
+  color: #77766e;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 65px 20px 75px;
+}
+
+footer .names { font-size: 50px; }
+
+footer p {
+  font: 12px Arial, sans-serif;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+
+.music {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 10;
+  border: 1px solid #b9b1a5;
+  background: #faf8f3;
+  color: #444;
+  padding: 12px 15px;
+  border-radius: 30px;
+  font: 11px Arial, sans-serif;
+  cursor: pointer;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: #141612ed;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox.show { display: flex; }
+
+.lightbox img {
+  max-width: 95vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+@media(max-width:650px) {
+  header {
+    min-height: auto;
+    padding: 34px 0 60px;
+  }
+
+  .hero-photo {
+    height: 62vh;
+    min-height: 390px;
+  }
+
+  .intro { font-size: 16px; }
+
+  .story-grid { grid-template-columns: 1fr; }
+
+  .story-grid img { height: 390px; }
+
+  .gallery { grid-template-columns: 1fr 1fr; }
+
+  .gallery button,
+  .gallery button:first-child,
+  .gallery button:nth-child(4) {
+    grid-column: span 1;
+  }
+
+  .gallery img { height: 230px; }
+
+  section { padding: 68px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="cover">
+  <div class="envelope-wrap">
+    <div class="seal">D &amp; D</div>
+    <p class="eyebrow">Сизге өзгөчө чакыруу</p>
+
+    <button class="envelope" id="envelope" aria-label="Конвертти ачуу">
+      <span class="letter"><span>D &amp; D</span></span>
+    </button>
+
+    <button class="open-btn" id="openInvite">
+      Чакыруу катын ачуу
+    </button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <img class="hero-photo" src="photo1.jpg" alt="Үлпөт сүрөтү">
+
+    <div class="eyebrow">Биздин өзгөчө күнүбүз</div>
+
+    <h1 class="names">
+      Диана <span class="amp">&amp;</span> Данияр
+    </h1>
+
+    <div class="date-line">25 · 04 · 2027</div>
+
+    <p class="intro">
+      Урматтуу коногубуз! Сизди жашообуздагы эң бактылуу
+      жана өзгөчө күндөрдүн бири болгон үйлөнүү үлпөт
+      тоюбуздун кадырлуу коногу болууга чакырабыз.
+      Биздин кубанычыбызга ортоктош болуңуз!
+    </p>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="wrap section-head">
+    <div class="eyebrow">Күтүп жаткан күн</div>
+    <h2>Биздин бакытка чейин</h2>
+    <p>Бул өзгөчө күндү сиз менен бирге өткөрүүнү күтөбүз.</p>
+
+    <div class="countdown">
+      <div class="time">
+        <strong id="days">—</strong>
+        <span>Күн</span>
+      </div>
+      <div class="time">
+        <strong id="hours">—</strong>
+        <span>Саат</span>
+      </div>
+      <div class="time">
+        <strong id="minutes">—</strong>
+        <span>Мүнөт</span>
+      </div>
+      <div class="time">
+        <strong id="seconds">—</strong>
+        <span>Секунд</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Биздин көз ирмемдер</div>
+      <h2>Сүйүү — майда көз ирмемдерден</h2>
+    </div>
+
+    <div class="story-grid">
+      <img src="photo2.jpg" alt="Романтикалуу көз ирмем">
+
+      <div class="story-note">
+        <h3>Эки жүрөк, бир жол</h3>
+        <p>
+          Ар бир жолугушуу өзүнчө бир белек.
+          Ал эми алдыда бизди бирге баштала турган
+          жаңы жашоо күтүп турат. Бул кубанычтуу
+          күндө сиздин жылуу тилегиңиз биз үчүн
+          абдан баалуу.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Эскерүүлөр</div>
+      <h2>Сүйүү баяныбыз</h2>
+      <p>Жүрөктө сакталып кала турган көз ирмемдер.</p>
+    </div>
+
+    <div class="gallery">
+      <button data-img="photo3.jpg">
+        <img src="photo3.jpg" alt="Үлпөт сүрөтү">
+      </button>
+
+      <button data-img="photo4.jpg">
+        <img src="photo4.jpg" alt="Кол кармашкан жубайлар">
+      </button>
+
+      <button data-img="photo5.jpg">
+        <img src="photo5.jpg" alt="Бактылуу көз ирмем">
+      </button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Кайда жана качан?</div>
+      <h2>Той күнү</h2>
+    </div>
+
+    <div class="event-card">
+      <div class="eyebrow">25-апрель, 2027-жыл</div>
+
+      <div class="big-time">18:00</div>
+
+      <h3>Ала-Тоо рестораны</h3>
+
+      <p>Бишкек шаары</p>
+
+      <p>Сизди жылуу маанай жана чоң кубаныч менен күтөбүз.</p>
+
+      <a class="map-link"
+         href="https://www.google.com/maps/search/?api=1&query=Ала-Тоо+рестораны+Бишкек"
+         target="_blank">
+        Картадан көрүү
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="rsvp" id="rsvp">
+  <div class="wrap rsvp-inner">
+
+    <div class="section-head">
+      <div class="eyebrow">Сураныч, жооп бериңиз</div>
+      <h2>Тойго келесизби?</h2>
+      <p>Катыша турганыңызды алдын ала билдирип койсоңуз, биз үчүн чоң жардам болот.</p>
+    </div>
+
+    <div class="choice-row">
+      <button class="choice active" type="button" data-choice="yes">
+        Келем
+      </button>
+
+      <button class="choice" type="button" data-choice="no">
+        Келбейм
+      </button>
+    </div>
+
+    <form id="rsvpForm">
+      <div class="field">
+        <label for="guestName">АТЫҢЫЗ</label>
+        <input id="guestName" required maxlength="80"
+               placeholder="Атыңызды жазыңыз">
+      </div>
+
+      <div class="field" id="countField">
+        <label for="guestCount">КАНЧА АДАМ БОЛУП КЕЛЕСИЗ?</label>
+        <select id="guestCount">
+          <option value="1">1 адам</option>
+          <option value="2" selected>2 адам</option>
+          <option value="3">3 адам</option>
+          <option value="4">4 адам</option>
+          <option value="5">5 адам</option>
+          <option value="6+">6 же андан көп</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="guestPhone">БАЙЛАНЫШ НОМЕРИ (МИЛДЕТТҮҮ ЭМЕС)</label>
+        <input id="guestPhone" type="tel" placeholder="+996 ...">
+      </div>
+
+      <button class="submit" type="submit">
+        Жоопту жөнөтүү
+      </button>
+
+      <div class="notice" id="formNotice"></div>
+    </form>
+
+    <p class="smallprint">
+      Telegram билдирүүсүн автоматтык жөнөтүү үчүн
+      коопсуз сервердик даректи кошуу керек.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="eyebrow">Сүйүү менен чакырабыз</div>
+
+  <div class="names">
+    Диана <span class="amp">&amp;</span> Данияр
+  </div>
+
+  <p>25 · 04 · 2027 — БИЗДИН КҮНҮБҮЗ</p>
+  <p>Сизди күтөбүз!</p>
+</footer>
+
+<button class="music" id="musicBtn">
+  ♫ Музыка
+</button>
+
+<audio id="bgMusic" loop></audio>
+
+<div class="lightbox" id="lightbox">
+  <button id="closeLightbox">×</button>
+  <img id="lightboxImg" alt="Чоңойтулган сүрөт">
+</div>
+
+<script>
+/*
+  Музыка үчүн MUSIC_URL талаасына MP3 шилтемесин коюңуз.
+  Telegram үчүн RSVP_ENDPOINT сервердик HTTPS дареги болушу керек.
+  Telegram боттун токенин бул HTML файлына жазбаңыз.
+*/
+
+const MUSIC_URL = "";
+const RSVP_ENDPOINT = "";
+
+const cover = document.getElementById("cover");
+const envelope = document.getElementById("envelope");
+
+function openInvite() {
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    cover.classList.add("hide");
+  }, 350);
+
+  if (MUSIC_URL) {
+    const audio = document.getElementById("bgMusic");
+    audio.src = MUSIC_URL;
+
+    audio.play().then(() => {
+      document.getElementById("musicBtn").textContent = "♫ Музыка өчүрүү";
+    }).catch(() => {});
+  }
+}
+
+document.getElementById("openInvite")
+  .addEventListener("click", openInvite);
+
+envelope.addEventListener("click", openInvite);
+
+
+// Тойго чейинки убакыт
+
+function updateCountdown() {
+  const target = new Date(
+    "2027-04-25T18:00:00+06:00"
+  ).getTime();
+
+  let diff = Math.max(0, target - Date.now());
+
+  const values = {
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor(diff % 86400000 / 3600000),
+    minutes: Math.floor(diff % 3600000 / 60000),
+    seconds: Math.floor(diff % 60000 / 1000)
+  };
+
+  Object.entries(values).forEach(([id, value]) => {
+    document.getElementById(id).textContent =
+      String(value).padStart(2, "0");
+  });
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// Музыка баскычы
+
+document.getElementById("musicBtn").addEventListener("click", () => {
+  const audio = document.getElementById("bgMusic");
+
+  if (!MUSIC_URL) {
+    alert("Музыка кошула элек. MUSIC_URL талаасына MP3 шилтемесин коюңуз.");
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play().then(() => {
+      document.getElementById("musicBtn").textContent = "♫ Музыка өчүрүү";
+    }).catch(() => {
+      alert("Музыканы ойнотуу мүмкүн болгон жок.");
+    });
+  } else {
+    audio.pause();
+    document.getElementById("musicBtn").textContent = "♫ Музыка";
+  }
+});
+
+
+// Келем / Келбейм тандоосу
+
+let attendance = "yes";
+
+document.querySelectorAll(".choice").forEach(button => {
+  button.addEventListener("click", () => {
+    attendance = button.dataset.choice;
+
+    document.querySelectorAll(".choice").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    document.getElementById("countField").style.display =
+      attendance === "yes" ? "block" : "none";
+  });
+});
+
+
+// RSVP формасы
+
+document.getElementById("rsvpForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const notice = document.getElementById("formNotice");
+  const name = document.getElementById("guestName").value.trim();
+
+  if (!name) {
+    notice.textContent = "Сураныч, атыңызды жазыңыз.";
+    return;
+  }
+
+  const data = {
+    name,
+    attendance,
+    count: attendance === "yes"
+      ? document.getElementById("guestCount").value
+      : "—",
+    phone: document.getElementById("guestPhone").value.trim(),
+    event: "Диана & Данияр — 25.04.2027"
+  };
+
+  if (!RSVP_ENDPOINT) {
+    notice.textContent =
+      "Форма даяр, бирок Telegram жөнөтүүсү азырынча туташтырыла элек.";
+    return;
+  }
+
+  const submit = event.target.querySelector(".submit");
+  submit.disabled = true;
+  submit.textContent = "Жөнөтүлүүдө...";
+
+  try {
+    const response = await fetch(RSVP_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      throw new Error("Жөнөтүү ишке ашкан жок");
+    }
+
+    notice.textContent =
+      "Жообуңуз ийгиликтүү жөнөтүлдү. Чоң рахмат!";
+
+    event.target.reset();
+
+  } catch (error) {
+    notice.textContent =
+      "Жөнөтүү ишке ашкан жок. Кийинчерээк кайра аракет кылыңыз.";
+  } finally {
+    submit.disabled = false;
+    submit.textContent = "Жоопту жөнөтүү";
+  }
+});
+
+
+// Сүрөттү чоңойтуу
+
+document.querySelectorAll(".gallery button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("lightboxImg").src =
+      button.dataset.img;
+
+    document.getElementById("lightbox").classList.add("show");
+  });
+});
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("show");
+}
+
+document.getElementById("closeLightbox")
+  .addEventListener("click", closeLightbox);
+
+document.getElementById("lightbox").addEventListener("click", event => {
+  if (event.target.id === "lightbox") {
+    closeLightbox();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+});
+</script>
+
+</body>
+</html>
